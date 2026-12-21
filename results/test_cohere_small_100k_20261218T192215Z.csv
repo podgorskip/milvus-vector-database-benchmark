@@ -1,0 +1,15 @@
+timestamp,dataset,step,query,params,time_ms,cpu_ms,cores,ram_peak_mb,throughput,status
+20261218T192215Z,cohere-small-100k,load,,,63919.354,25660.0,0.4,2489.4,1564.5,ok
+20261218T192215Z,cohere-small-100k,exec,1,test.csv ground_truth.csv,58230.709,132840.0,2.28,3104.4,17.2,ok
+20261218T192215Z,cohere-small-100k,exec,2,inputs/vector.csv 10,110.954,120.0,1.08,1100.9,9.0,ok
+20261218T192215Z,cohere-small-100k,exec,3,inputs/set.csv 10,544.831,630.0,1.16,1100.9,9.2,ok
+20261218T192215Z,cohere-small-100k,exec,4,inputs/set.csv 20,506.417,630.0,1.24,1100.4,9.9,ok
+20261218T192215Z,cohere-small-100k,exec,5,inputs/vector.csv 0.235341,149.067,140.0,0.94,1104.7,6.7,ok
+20261218T192215Z,cohere-small-100k,exec,6,inputs/set.csv 0.235341,812.476,650.0,0.8,1113.2,6.2,ok
+20261218T192215Z,cohere-small-100k,exec,7,inputs/vector.csv 0.227959 0.237492,137.669,120.0,0.87,1113.2,7.3,ok
+20261218T192215Z,cohere-small-100k,exec,8,inputs/set.csv 0.235341,463.028,590.0,1.27,1113.3,10.8,ok
+20261218T192215Z,cohere-small-100k,exec,9,inputs/pair.csv,104.607,130.0,1.24,1113.3,9.6,ok
+20261218T192215Z,cohere-small-100k,exec,10,100 109,11.235,10.0,0.89,1113.6,89.0,ok
+20261218T192215Z,cohere-small-100k,exec,11,2000 inputs/vector.csv 200,22329.332,25250.0,1.13,1150.2,0.0,ok
+20261218T192215Z,cohere-small-100k,exec,12,inputs/set.csv 10,481.396,610.0,1.27,1112.6,10.4,ok
+20261218T192215Z,cohere-small-100k,clean,,,57.603,20.0,0.35,1112.6,,ok

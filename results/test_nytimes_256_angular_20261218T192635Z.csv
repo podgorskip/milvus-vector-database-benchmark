@@ -1,0 +1,15 @@
+timestamp,dataset,step,query,params,time_ms,cpu_ms,cores,ram_peak_mb,throughput,status
+20261218T192635Z,nytimes-256-angular,load,,,66514.074,37560.0,0.56,2014.1,4360.0,ok
+20261218T192635Z,nytimes-256-angular,exec,1,test.csv ground_truth.csv,880327.12,1398800.0,1.59,2991.5,11.4,ok
+20261218T192635Z,nytimes-256-angular,exec,2,inputs/vector.csv 10,100.628,140.0,1.39,1204.2,9.9,ok
+20261218T192635Z,nytimes-256-angular,exec,3,inputs/set.csv 10,487.365,720.0,1.48,1204.6,10.3,ok
+20261218T192635Z,nytimes-256-angular,exec,4,inputs/set.csv 20,461.576,680.0,1.47,1205.0,10.8,ok
+20261218T192635Z,nytimes-256-angular,exec,5,inputs/vector.csv 0.754244,115.246,140.0,1.21,1205.5,8.7,ok
+20261218T192635Z,nytimes-256-angular,exec,6,inputs/set.csv 0.754244,580.37,730.0,1.26,1208.3,8.6,ok
+20261218T192635Z,nytimes-256-angular,exec,7,inputs/vector.csv 0.740467 0.758254,109.35,140.0,1.28,1208.4,9.1,ok
+20261218T192635Z,nytimes-256-angular,exec,8,inputs/set.csv 0.754244,450.897,700.0,1.55,1208.7,11.1,ok
+20261218T192635Z,nytimes-256-angular,exec,9,inputs/pair.csv,98.274,150.0,1.53,1209.0,10.2,ok
+20261218T192635Z,nytimes-256-angular,exec,10,100 109,6.993,10.0,1.43,1209.0,143.0,ok
+20261218T192635Z,nytimes-256-angular,exec,11,100 inputs/vector.csv 200,18030.728,27430.0,1.52,1239.6,0.1,ok
+20261218T192635Z,nytimes-256-angular,exec,12,inputs/set.csv 10,453.208,870.0,1.92,1230.1,11.0,ok
+20261218T192635Z,nytimes-256-angular,clean,,,9.781,20.0,2.04,1230.1,,ok

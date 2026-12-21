@@ -1,0 +1,8 @@
+# Extra config to override default milvus.yaml
+# One collection at a time is loaded and dropped by `db clean` / `db test`: collect dropped data soon,
+# so ./milvus-data does not keep the files of every dataset that was loaded before.
+dataCoord:
+  gc:
+    interval: 30
+    missingTolerance: 30
+    dropTolerance: 30

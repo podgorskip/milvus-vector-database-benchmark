@@ -1,0 +1,15 @@
+timestamp,dataset,step,query,params,time_ms,cpu_ms,cores,ram_peak_mb,throughput,status
+20261219T103119Z,glove-200-angular,load,,,196912.967,108190.0,0.55,2430.7,6010.3,ok
+20261219T103119Z,glove-200-angular,exec,1,test.csv ground_truth.csv,2868865.124,4505790.0,1.57,7323.9,3.5,ok
+20261219T103119Z,glove-200-angular,exec,2,inputs/vector.csv 10,298.157,430.0,1.44,2070.0,3.4,ok
+20261219T103119Z,glove-200-angular,exec,3,inputs/set.csv 10,1465.846,2230.0,1.52,2070.1,3.4,ok
+20261219T103119Z,glove-200-angular,exec,4,inputs/set.csv 20,1437.74,2180.0,1.52,2070.5,3.5,ok
+20261219T103119Z,glove-200-angular,exec,5,inputs/vector.csv 0.650985,316.024,450.0,1.42,2070.6,3.2,ok
+20261219T103119Z,glove-200-angular,exec,6,inputs/set.csv 0.650985,1547.472,2220.0,1.43,2096.4,3.2,ok
+20261219T103119Z,glove-200-angular,exec,7,inputs/vector.csv 0.63932 0.655744,311.809,450.0,1.44,2075.4,3.2,ok
+20261219T103119Z,glove-200-angular,exec,8,inputs/set.csv 0.650985,1472.183,2240.0,1.52,2075.8,3.4,ok
+20261219T103119Z,glove-200-angular,exec,9,inputs/pair.csv,293.694,480.0,1.63,2076.9,3.4,ok
+20261219T103119Z,glove-200-angular,exec,10,100 109,10.021,10.0,1.0,2077.6,99.8,ok
+20261219T103119Z,glove-200-angular,exec,11,100 inputs/vector.csv 200,58651.81,89160.0,1.52,2105.0,0.0,ok
+20261219T103119Z,glove-200-angular,exec,12,inputs/set.csv 10,1438.365,2220.0,1.54,2064.7,3.5,ok
+20261219T103119Z,glove-200-angular,clean,,,51.689,10.0,0.19,2064.4,,ok

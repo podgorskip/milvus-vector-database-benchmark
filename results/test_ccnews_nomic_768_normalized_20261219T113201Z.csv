@@ -1,0 +1,15 @@
+timestamp,dataset,step,query,params,time_ms,cpu_ms,cores,ram_peak_mb,throughput,status
+20261219T113201Z,ccnews-nomic-768-normalized,load,,,309175.224,154920.0,0.5,3575.7,1602.1,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,1,test.csv ground_truth.csv,289145.776,569310.0,1.97,2463.7,3.5,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,2,inputs/vector.csv 10,337.791,680.0,2.01,2437.4,3.0,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,3,inputs/set.csv 10,1631.624,3040.0,1.86,2438.8,3.1,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,4,inputs/set.csv 20,1563.36,2990.0,1.91,2439.0,3.2,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,5,inputs/vector.csv 0.25719,346.668,570.0,1.64,2439.8,2.9,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,6,inputs/set.csv 0.25719,1787.476,3350.0,1.87,2472.7,2.8,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,7,inputs/vector.csv 0.245874 0.259394,343.665,130.0,0.38,2445.9,2.9,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,8,inputs/set.csv 0.25719,1439.346,2830.0,1.97,2446.1,3.5,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,9,inputs/pair.csv,315.585,600.0,1.9,2446.3,3.2,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,10,100 109,11.316,20.0,1.77,2446.4,88.4,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,11,100 inputs/vector.csv 200,57724.965,114200.0,1.98,2476.5,0.0,ok
+20261219T113201Z,ccnews-nomic-768-normalized,exec,12,inputs/set.csv 10,1559.443,2650.0,1.7,2471.8,3.2,ok
+20261219T113201Z,ccnews-nomic-768-normalized,clean,,,9.688,10.0,1.03,2446.8,,ok

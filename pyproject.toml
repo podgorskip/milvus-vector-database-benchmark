@@ -1,0 +1,13 @@
+[project]
+name = "milvus-project"
+version = "0.1.0"
+description = "Milvus Lite vector-DB benchmark"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "pymilvus>=2.5,<2.6",
+    "psutil>=5.9",
+]
+
+[dependency-groups]
+dev = ["jupyterlab>=4.6.6"]

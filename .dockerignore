@@ -1,0 +1,9 @@
+data/
+results/
+milvus-data/
+.venv/
+.git/
+.private/
+__pycache__/
+*.py[oc]
+*.md

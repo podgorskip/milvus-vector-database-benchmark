@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Host entry point of the agreed CLI:  ./db load|exec|clean|test ...  (runs the `db` CLI in the client container)
+#
+#   ./db load glove          ./db exec 2 inputs/vector.csv 10          ./db clean          ./db test glove
+#
+
+set -euo pipefail
+export MSYS_NO_PATHCONV=1
+root=$(cd "${FILES_HOST:-$HOME}" && pwd -P)
+args=()
+for a in "$@"; do
+  if [ -f "$a" ]; then
+    abs="$(cd "$(dirname "$a")" && pwd -P)/$(basename "$a")"
+    case "$abs" in
+      "$root"/*) a="/host${abs#"$root"}" ;;
+      *) echo "db: $a is outside $root (FILES_HOST), the container cannot read it" >&2; exit 2 ;;
+    esac
+  fi
+  args+=("$a")
+done
+cd "$(dirname "$0")"
+if [ -n "${COMPOSE:-}" ]; then compose=($COMPOSE)
+elif command -v podman-compose >/dev/null 2>&1; then compose=(podman-compose)
+elif command -v podman >/dev/null 2>&1; then compose=(podman compose)
+else compose=(docker compose); fi
+if ! "${compose[@]}" ps --status running --services 2>/dev/null | grep -qx client; then
+  if "${compose[@]}" up --help 2>&1 | grep -q -- '--wait'; then
+    "${compose[@]}" up -d --wait --build client >&2
+  else
+    "${compose[@]}" up -d --build client >&2
+    for _ in $(seq 1 120); do
+      "${compose[@]}" exec -T client python -c "import urllib.request as u; u.urlopen(u.Request('http://db:8000/health', b'{}'))" >/dev/null 2>&1 && break
+      sleep 5
+    done
+  fi
+fi
+exec "${compose[@]}" exec -T client db ${args[@]+"${args[@]}"}

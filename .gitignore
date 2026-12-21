@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.idea/
+
+# Virtual environments
+.venv
+
+# Datasets
+data/
+
+# Local container volume dirs / editor junk
+volumes/
+milvus-data/
+.DS_Store
+
+# Private
+.private/
+
+# Generated query inputs
+manual-tests/inputs/
+
+.env

@@ -1,0 +1,115 @@
+# CPU pinning is off by default: rootless Podman on the course server has no cpuset controller.
+# Where it exists (e.g. Docker, rootful Podman): DB_CPUSET=0-3 CLIENT_CPUSET=4.
+# security_opt label=disable: SELinux on the server otherwise blocks the bind mounts.
+# One stack serves every dataset: the datasets live in DATA_HOST (default ~/ADB, mounted as /data) and
+# the Milvus data in ./milvus-data. The host script ./db runs the `db` CLI in the long-running `client`
+# service; input files under FILES_HOST (default ~) are visible as /host in the client and in dbapi.
+
+x-client: &client
+  image: localhost/milvus-bench
+  pull_policy: never
+  security_opt:
+    - label=disable
+  cpuset: "${CLIENT_CPUSET:-}"
+  mem_limit: 2g
+  memswap_limit: 2g
+  environment:
+    DATASET: "${DATASET:-cohere-small-100k}"
+    DB_URL: http://db:8000
+    RESULTS_DIR: /results
+    DATA_DIR: /data
+    BENCH_CPU: "${BENCH_CPU:-}"
+  volumes:
+    - ${DATA_HOST:-~/ADB}:/data:ro
+    - ${FILES_HOST:-~}:/host:ro
+    - ./results:/results
+    - ./manual-tests:/manual-tests:ro
+  depends_on:
+    dbapi:
+      condition: service_healthy
+
+services:
+  db:
+    image: docker.io/milvusdb/milvus:v2.5.10
+    container_name: g15-milvus-db   # fixed: dbapi joins its namespaces with container:g15-milvus-db (old podman-compose lacks service:db)
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+      - label=disable
+    cpuset: "${DB_CPUSET:-}"
+    mem_limit: ${DB_MEM:-12g}
+    memswap_limit: ${DB_MEM:-12g}
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+    volumes:
+      - ./milvus-data:/var/lib/milvus
+      - ${DATA_HOST:-~/ADB}:/data:ro
+      - ./docker/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
+      - ./docker/user.yaml:/milvus/configs/user.yaml:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+
+  dbapi:
+    build: .
+    image: localhost/milvus-bench
+    command: ["python", "scripts/server.py"]
+    security_opt:
+      - label=disable
+    network_mode: "container:g15-milvus-db"
+    pid: "container:g15-milvus-db"
+    cpuset: "${DB_CPUSET:-}"
+    mem_limit: 4g
+    memswap_limit: 4g
+    environment:
+      MILVUS_URI: http://localhost:19530
+      DATA_DIR: /data
+      DB_DIR: /db
+    volumes:
+      - ${DATA_HOST:-~/ADB}:/data:ro
+      - ${FILES_HOST:-~}:/host:ro
+      - ./milvus-data:/db:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen(u.Request('http://localhost:8000/health', b'{}'))"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+  # fetches the dataset files into /data
+  download:
+    <<: *client
+    entrypoint: ["python", "scripts/download.py"]
+    command: []
+    depends_on: []
+    volumes:
+      - ${DATA_HOST:-~/ADB}:/data
+
+  # long-running: the host script ./db runs `db load|exec|clean|test` inside it
+  client:
+    <<: *client
+    command: ["sleep", "infinity"]
+    init: true
+
+  populate:
+    <<: *client
+    entrypoint: ["python", "scripts/populate.py"]
+    command: []
+
+  benchmark:
+    <<: *client
+    entrypoint: []
+    command: ["python", "scripts/bench.py"]
+
+networks:
+  default:
+    name: milvus-net
